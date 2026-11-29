@@ -5,7 +5,7 @@
 import { ArrowRight } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { useLetrasVivas } from '@/composables/useLetrasVivas';
-import { artista, categorias } from '@/datos/portafolio'
+import { categorias } from '@/datos/portafolio'
 
 
 const anio = 2026
@@ -21,7 +21,10 @@ const { intensidades, registrar, alMover, alSalir } = useLetrasVivas(titulo.leng
         class="flex min-h-[calc(100svh-5rem)] select-none flex-col"
         @pointermove="alMover"
         @pointerleave="alSalir"
+        
       >
+        <p class="pointer-events-none px-6 pt-10 text-center text-xl italic">{{ anio }}</p>
+
          <div class="flex flex-1 flex-col items-center justify-center gap-2 px-4 pb-10">
           <h1
             aria-label="Portfolio"
