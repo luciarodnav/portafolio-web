@@ -5,6 +5,8 @@
 import { Maximize, Pause, Play, Volume2, VolumeX } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { formatoTiempo, useReproductor } from '@/composables/useReproductor'
+import { useTemplateRef } from 'vue'
+
 
 defineProps<{
   src: string
@@ -12,9 +14,12 @@ defineProps<{
   titulo: string
 }>()
 
+const elVideo = useTemplateRef<HTMLVideoElement>('video')
+const elContenedor = useTemplateRef<HTMLElement>('contenedor')
+
+
+
 const {
-  video,
-  contenedor,
   reproduciendo,
   iniciado,
   silenciado,
@@ -29,7 +34,7 @@ const {
   alActualizarTiempo,
   alReproducir,
   alPausar,
-} = useReproductor()
+} = useReproductor(elVideo, elContenedor)
 
 </script>
 
