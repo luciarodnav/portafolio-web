@@ -17,6 +17,7 @@ const nombreCategoria = computed(
 )
 
 const imagenes = computed(() => obra.value?.imagenes ?? [])
+const tieneVideo = computed(() => Boolean(obra.value?.video || obra.value?.enlace))
 const { abierto, indice, actual, abrir, siguiente, anterior } = useLightbox(imagenes)
 
 
@@ -41,54 +42,40 @@ const { abierto, indice, actual, abrir, siguiente, anterior } = useLightbox(imag
     </div>
 
     <p class="mt-3 text-muted-foreground">{{ obra.tecnica }}</p>
-    <p class="mt-4 max-w-2xl">{{ obra.descripcion }}</p>
-
-
-
-    <ReproductorVideo
-      v-if="obra.video"
-      :src="obra.video"
-      :poster="obra.imagenes[0]"
-      :titulo="obra.titulo"
-      class="mt-8"
-    />
-
-     <VideoYoutube
-        v-else-if="obra.enlace"
-        :enlace="obra.enlace"
-        :poster="obra.imagenes[0]"
-        :titulo="obra.titulo"
-        class="mt-8"
-      />
-
-
-
-    <div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3">
-      <button
-        v-for="(imagen, i) in obra.imagenes"
-        :key="imagen"
-        type="button"
-        class="group overflow-hidden bg-muted"
-        :aria-label="`Ampliar imagen ${i + 1} de ${obra.imagenes.length}`"
-        @click="abrir(i)"
-      >
-        <img
-          :src="imagen"
-          :alt="`${obra.titulo} (${i + 1} de ${obra.imagenes.length})`"
-          class="aspect-video w-full cursor-zoom-in object-cover transition-transform duration-500 group-hover:scale-105"
+    
+     <div class="mt-8 grid gap-6" :class="tieneVideo ? 'lg:grid-cols-[3fr_2fr] lg:items-start' : ''">
+      <div v-if="tieneVideo">
+        <ReproductorVideo
+          v-if="obra.video"
+          :src="obra.video"
+          :titulo="obra.titulo"
         />
-      </button>
+        <VideoYoutube
+          v-else-if="obra.enlace"
+          :enlace="obra.enlace"
+          :titulo="obra.titulo"
+        />
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 md:grid-cols-3" :class="tieneVideo ? 'lg:grid-cols-2' : ''">
+        <button
+          v-for="(imagen, i) in obra.imagenes"
+          :key="imagen"
+          type="button"
+          class="group overflow-hidden bg-muted"
+          :aria-label="`Ampliar imagen ${i + 1} de ${obra.imagenes.length}`"
+          @click="abrir(i)"
+        >
+          <img
+            :src="imagen"
+            :alt="`${obra.titulo} (${i + 1} de ${obra.imagenes.length})`"
+            class="aspect-video w-full cursor-zoom-in object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </button>
+      </div>
     </div>
 
-    <VisorImagenes
-      v-model:abierto="abierto"
-      :imagen="actual"
-      :titulo="obra.titulo"
-      :posicion="indice + 1"
-      :total="obra.imagenes.length"
-      @siguiente="siguiente"
-      @anterior="anterior"
-    />
+
   </article>
   
   <p v-else>Esta obra no existe.</p>
