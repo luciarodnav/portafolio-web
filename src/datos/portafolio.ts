@@ -11,6 +11,7 @@ export interface Obra {
     duracion?: string
     enlace?: string
     imagenes: string[]
+    video?: string
 }
 
 
@@ -71,6 +72,7 @@ export const obras: Obra[] = [
         duracion: '29"',
         descripcion:
             'Construido con grabaciones de archivo personal y audio apropiado para reflexionar sobre la alegría contemporánea.',
+        video: '/video/having-fun-is-okay.mp4',
         imagenes: [1, 2, 3, 4, 5, 6].map((n) => `/img/obras/having-fun-${n}.webp`),
 
     }
