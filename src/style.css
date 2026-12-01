@@ -85,7 +85,7 @@
   }
 
   html {
-    scroll-behavior: smooth;       /* desplazamiento suave */
+    scroll-behavior: smooth;      
   }
 
   body {
@@ -98,7 +98,7 @@
   h3 {
     @apply font-serif font-light italic lowercase tracking-tight;
   }
-  
+
    :focus-visible {
     @apply outline-2 outline-offset-4;
   }

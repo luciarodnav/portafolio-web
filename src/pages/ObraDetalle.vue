@@ -2,7 +2,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { ArrowLeft } from '@lucide/vue'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { categorias, obras } from '@/datos/portafolio'
 import VisorImagenes from '@/components/VisorImagenes.vue'
@@ -42,7 +41,9 @@ const { abierto, indice, actual, abrir, siguiente, anterior } = useLightbox(imag
     </div>
 
     <p class="mt-3 text-muted-foreground">{{ obra.tecnica }}</p>
-    
+        <p class="mt-4 max-w-2xl">{{ obra.descripcion }}</p>
+
+
      <div class="mt-8 grid gap-6" :class="tieneVideo ? 'lg:grid-cols-[3fr_2fr] lg:items-start' : ''">
       <div v-if="tieneVideo">
         <ReproductorVideo
@@ -74,6 +75,17 @@ const { abierto, indice, actual, abrir, siguiente, anterior } = useLightbox(imag
         </button>
       </div>
     </div>
+
+
+    <VisorImagenes
+      v-model:abierto="abierto"
+      :imagen="actual"
+      :titulo="obra.titulo"
+      :posicion="indice + 1"
+      :total="obra.imagenes.length"
+      @siguiente="siguiente"
+      @anterior="anterior"
+    />
 
 
   </article>
